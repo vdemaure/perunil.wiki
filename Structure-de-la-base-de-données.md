@@ -27,7 +27,7 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
   * Indique si le journal et une publication de l'Université de Lausanne.
 * url_rss (varchar(2083))
 * commentaire_pub (varchar(500))
-  * Commentaire destiné au publique qui apparaît sur la fiche du journal.
+  * Commentaire destiné au public qui apparaît sur la fiche du journal.
 * parution_terminee (tinyint(1))
 * creation (bigint(20))
   * Lien vers l'entrée de la table modification indiquant la création du journal.
@@ -43,7 +43,9 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
 ## Table abonnement
 
 * abonnement_id (bigint(20) unsigned,auto_increment)
+  * Numéro d'identification unique de l'abonnement.
 * titreexclu (tinyint(1))
+  * Si vrai, le titre n'est pas visible du public.
 * package (varchar(250))
 * no_abo (varchar(50))
 * url_site (varchar(2083))
@@ -53,6 +55,7 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
 * acces_elec_chuv (tinyint(1))
 * embargo_mois (tinyint(4))
 * acces_user (varchar(50))
+  * Si rempli avec acces_pwd, ces données sont affichée à l'utilisateur UNIL ou CHUV lorsqu'il désire consulter le périodique en ligne.
 * acces_pwd (varchar(50))
 * commentaire_etatcoll (varchar(500))
 * etatcoll (varchar(250))
@@ -63,13 +66,18 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
 * etatcoll_finv (mediumint(9))
 * etatcoll_finf (mediumint(9))
 * reroid (varchar(50))
+  * Ce champ est utilisé pour créer un lien vers le catalogue Rero pour les périodique papier.
 * cote (varchar(250))
 * editeur_code (varchar(100))
 * editeur_sujet (varchar(250))
 * commentaire_pro (varchar(500))
+  * Commentaire visible seulement aux administrateurs.
 * commentaire_pub (varchar(500))
+  * Commentaire destiné au public qui apparaît sur la fiche de l'abonnement.
 * perunilid (bigint(20) unsigned)
+  * Lien de l'abonnement vers la fiche du journal. Ne peut être NULL. Peut-être modifier pour attacher l'abonnement à un autre journal.
 * perunilid_old (bigint(20) unsigned)
+  * Numéro d'identification unique correspondant dans la base Perunil 1. Permet de créer un lien vers la base perunil 1 pour les abonnement issus de la migration vers la nouvelle version.
 * plateforme (smallint(6))
 * editeur (smallint(6))
 * histabo (smallint(6))
@@ -80,4 +88,6 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
 * support (smallint(6))
 * licence (smallint(6))
 * creation (bigint(20))
+  * Lien vers l'entrée de la table modification indiquant la création de l'abonnement.
 * modification (bigint(20))
+  * Lien vers l'entrée de la table modification indiquant la dernière modification d'un champ de l'abonnement.
