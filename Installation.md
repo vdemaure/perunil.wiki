@@ -1,6 +1,6 @@
 # Pré-requis
 
-* PHP 5
+* PHP 5.3 (avec extension intl)
 * MySQL
 * Yii 1.1 (http://www.yiiframework.com/download/)
 
@@ -16,7 +16,7 @@ Un administrateur est créé par défaut :
 login : admin
 mot de passe : admin
 
-# Modification fichiers de configuration
+# Modification des fichiers de configuration
 ## ./perunil/protected/config/main.php
 
 Modifiez les données d'accès à la base en retrouvant dans le fichier main.php les lignes ci-dessous.
@@ -34,3 +34,8 @@ Il faut remplacer les caractères indiqués par '<<<...>>>' par les données cor
 Dans ce fichier, il faut modifier le chemin d'accès au framwork Yii, en fonction du numéro de version. Par exemples pour la version 1.1.15.022a51 de Yii, la ligne suivante est appropriée : 
 
     $yii=dirname(__FILE__).'/../lib/yii-1.1.15.022a51/framework/yii.php';
+
+Si vous déployez Perunil dans un envrionement de production, il faut aussi commenter les deux lignes suivantes : 
+
+    defined('YII_DEBUG') or define('YII_DEBUG',true);
+    defined('YII_TRACE_LEVEL') or define('YII_TRACE_LEVEL',3);
