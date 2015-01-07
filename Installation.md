@@ -21,14 +21,13 @@ mot de passe : admin
 
 Modifiez les données d'accès à la base en retrouvant dans le fichier main.php les lignes ci-dessous.
 Il faut remplacer les caractères indiqués par '<<<...>>>' par les données correctes. 
-<code>
+
         'db' => array(
             'connectionString' => 'mysql:host=localhost;dbname=<<<Nom de la base de données>>>',
             'emulatePrepare' => true,
             'username' => '<<<Nom de l'utilisateur de la base de données>>>',
             'password' => '<<<Mot de passe de la base de données>>>',
             'charset' => 'utf8',
-</code>
 
 ## ./perunil/index.php
 
