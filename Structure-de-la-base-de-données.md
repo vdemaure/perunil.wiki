@@ -67,6 +67,7 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
 * etatcoll_finf (mediumint(9))
 * reroid (varchar(50))
   * Ce champ est utilisé pour créer un lien vers le catalogue Rero pour les périodique papier.
+* reroholdid (varchar(20)),
 * cote (varchar(250))
 * editeur_code (varchar(100))
 * editeur_sujet (varchar(250))
@@ -91,3 +92,24 @@ Pour chaque périodique, il peut exister une ou plusieurs entrées dans la table
   * Lien vers l'entrée de la table modification indiquant la création de l'abonnement.
 * modification (bigint(20))
   * Lien vers l'entrée de la table modification indiquant la dernière modification d'un champ de l'abonnement.
+
+## Table Modifications
+
+* id (bigint(20)) AUTO_INCREMENT
+  * Numéro d'identification unique de la modification, utilisée dans les champs 'création' et 'modification' des tables 'journal' et 'abonnement'.
+* old_value (text)
+  * Ancienne valeur du champ, remplie seulement en cas de modification.
+* new_value (text)
+  * Nouvelle valeur du champ.
+* action (varchar(255))
+  * type de modification soit une des valeurs suivante : 'Création', 'Modification', 'Suppression', 'Nouvelle valeur'.
+* model (varchar(255))
+  * Nom de la table modifiée.
+* field (varchar(255))
+  * Nom de la colonne modifiée.
+* stamp (datetime)
+  * Date et heure de la modification selon le format : aaaa-mm-jj hh:mm:ss
+* user_id (varchar(255))
+  * id de la table utilisateur.
+* model_id (varchar(255))
+  * id de la table modifiée. Ex. perunilid, abonnement_id, etc.
