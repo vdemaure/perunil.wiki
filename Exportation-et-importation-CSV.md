@@ -68,7 +68,39 @@ Pour l'importation seul compte le id (le chiffre). La valeur sous `Nom-xxx` n'es
 Pour modifier un de ces champs il faut : 
 
 * Cherche dans: _perunil > admin > [gérer les listes](http://www2.unil.ch/perunil/pu2/index.php/smalllist)_, le id de la valeur que l'on souhaite associer à la table abonnement
-* On peut aussi créer une nouvelle entrée depuis _perunil > admin > [gérer les listes](http://www2.unil.ch/perunil/pu2/index.php/smalllist)_. Il faut ensuite noter le id de la nouvelle valeur et l'insérer dans le champ correspondant.
+* On peut aussi créer une nouvelle entrée depuis _perunil > admin > [gérer les listes](http://www2.unil.ch/perunil/pu2/index.php/smalllist)_. Il faut ensuite noter le id de la nouvelle valeur.
+* Finalement, modifiez le fichier CSV en insérant l'id dans le champ correspondant.
 
 Lors de l'improtation, seul les id correspondant à une valeur existante de la table indiquée en entête de colonne seront prises en compte.
+
+## Importer un fichier CSV
+
+### Etape 1. Choisir le fichier
+1. Depuis le menu _admin_, choisissez _Importation par lot (CSV)_.
+2. Sélectionnez le fichier CSV en cliquant sur le bouton _Choisir..._
+3. Si nécessaire spécifiez un caractère séparant les champs CSV autre que le ';'.
+4. Cliquez sur _Téléverser le fichier_
+
+### Etape 2. Résultat de la lecture du fichier
+
+Si la lecture du fichier est réussie, Pérunil présent un résumé comme dans l'exemple ci-dessous : 
+
+    Nombre de ligne(s) dans le fichier : 15
+    Nombre de ligne(s) valide(s) : 15, dont :
+        8 abonnement(s) existant(s) à mettre à jour.
+        1 abonnement(s) à créer, dont le journal est déjà identifié par le perunilid.
+        5 abonnement(s) à créer, dont le journal doit être sélectionné dans une liste.
+        1 abonnement(s) à créer, dont le journal doit être crée ou précisé par perunilid.
+    Nombre de ligne(s) rejetée(s) : 0
+
+Explication de ce résumé : 
+
+* ` Nombre de ligne(s) dans le fichier` : Il s'agit du nombre de lignes total dans le fichier CSV, sans tenir compte de la ligne d'entête.
+* `Nombre de ligne(s) valide(s)` : Les lignes valides contiennent des informations utilisables par Perunil pour mettre à jour la table abonnement.
+* `abonnement(s) existant(s) à mettre à jour` : Nombre d'abonnements dont le champs `abonnement_id` était valide. Aucune question ne sera posée à l'utilisateur hormis la validation finale.
+* `abonnement(s) à créer, dont le journal est déjà identifié par le perunilid` : Le journal étant identifié, le nouvel abonnement lui sera attaché.  Aucune question ne sera posée à l'utilisateur hormis la validation finale.
+* `abonnement(s) à créer, dont le journal doit être sélectionné dans une liste` : Le critère de recherche du journal ne permet pas une identification certaine. L'utilisateur devra choisir parmis une liste de résultats possibles.
+* `abonnement(s) à créer, dont le journal doit être crée ou précisé par perunilid` : Aucun critère de recherche n'est disponible pour le journal. L'utilisateur doit effectuer une recherche préalable et entrer le perunilid du journal auquel attacher le nouvel abonnement.
+
+
 
