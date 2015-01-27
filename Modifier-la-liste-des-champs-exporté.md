@@ -55,4 +55,4 @@ Pour modifier la liste des champs exporté dans le fichier CVS, il faut modifier
             "am.stamp             AS Date-modification"
         ));
 
-Si le nom donné à la colonne correspond à une colone de la table abonnement, celle-ci sera modifiée. Tout autre nom sera ignoré lors de l'imporation.
+Si le nom donné à la colonne correspond à une colone de la table abonnement, celle-ci sera modifiée. Tout autre nom sera ignoré lors de l'importation.
