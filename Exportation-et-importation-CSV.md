@@ -32,32 +32,43 @@ L'utilisateur a toujours la possbilitié lors de l'importation d'indiquer manuel
 ### Champs appartenant directement un abonnement
 Toute modification des champs suivants sera directement appliquée à l'abonnement concerné après validation par l'utilisateur.
 
-* `titreexclu` : Indiquez '1' pour placer le journal en mode titre exclu, sinon '0'.
-* `package` : 
-* `no_abo` : 
-* `url_site` : 	
-* `acces_elec_gratuit` : 
-* `acces_elec_unil` : 
-* `acces_elec_chuv` : 
-* `embargo_mois` : 
-* `acces_user` : 
-* `acces_pwd` : 
-* `etatcoll` : 
-* `etatcoll_deba` : 
-* `etatcoll_debv` : 
-* `etatcoll_debf` : 
-* `etatcoll_fina` : 
-* `etatcoll_finv` : 
-* `etatcoll_finf` : 
-* `cote` : 
-* `reroid` : 
-* `reroholdid` : 
-* `editeur_code` : 
-* `editeur_sujet` : 
-* `commentaire_pro` : 
-* `commentaire_pub` : 
-
-
-
+* `titreexclu` : Indiquez '1' pour placer l'abonnement en mode titre exclu, sinon '0'.
+* `package` : Une chaîne de caractère.
+* `no_abo` : Une chaîne de caractère.
+* `url_site` : 	Une chaîne de caractère correspondant à un URL.
+* `acces_elec_gratuit` : Indiquez '1' pour signaler un accès gratuit, sinon '0'.
+* `acces_elec_unil` : Indiquez '1' pour signaler un accès possible depuis le réseau de l'UNIL, sinon '0'.
+* `acces_elec_chuv` : Indiquez '1' pour signaler un accès possible depuis le réseau du CHUV, sinon '0'.
+* `embargo_mois` : Nombre entier.
+* `acces_user` : Une chaîne de caractère.
+* `acces_pwd` : Une chaîne de caractère.
+* `etatcoll` : Une chaîne de caractère.
+* `etatcoll_deba` : Nombre entier indiquant l'année de début.
+* `etatcoll_debv` : Nombre entier indiquant le numéro de volume de début.
+* `etatcoll_debf` : Nombre entier indiquant le numéro de fasicule de début.
+* `etatcoll_fina` : Nombre entier indiquant l'année de fin.
+* `etatcoll_finv` : Nombre entier indiquant le numéro de volume de fin.
+* `etatcoll_finf` : Nombre entier indiquant le numéro de fasicule de fin.
+* `cote` : Une chaîne de caractère.
+* `reroid` : Une chaîne de caractère.
+* `reroholdid` : Une chaîne de caractère.
+* `editeur_code` : Une chaîne de caractère.
+* `editeur_sujet` : Une chaîne de caractère.
+* `commentaire_pro` : Une chaîne de caractère, visible seulement des personnes connectée.
+* `commentaire_pub` : Une chaîne de caractère, visible par tous les utilisateurs.
 
 ### Champs concerant les listes liées à l'abonnement
+Les listes liée à l'abonnement comportent toujours deux éléments : le id de la table et le nom lié à cet id. Par exemple, pour le table _localisation_: 
+
+* `localisation` : 27
+* `Nom-localisation` : BCUR dépôt légal p3
+
+Pour l'importation seul compte le id (le chiffre). La valeur sous `Nom-xxx` n'est là qu'à titre informatif.
+
+Pour modifier un de ces champs il faut : 
+
+* Cherche dans: _perunil > admin > [gérer les listes](http://www2.unil.ch/perunil/pu2/index.php/smalllist)_, le id de la valeur que l'on souhaite associer à la table abonnement
+* On peut aussi créer une nouvelle entrée depuis _perunil > admin > [gérer les listes](http://www2.unil.ch/perunil/pu2/index.php/smalllist)_. Il faut ensuite noter le id de la nouvelle valeur et l'insérer dans le champ correspondant.
+
+Lors de l'improtation, seul les id correspondant à une valeur existante de la table indiquée en entête de colonne seront prises en compte.
+
