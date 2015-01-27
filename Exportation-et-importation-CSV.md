@@ -102,5 +102,22 @@ Explication de ce résumé :
 * `abonnement(s) à créer, dont le journal doit être sélectionné dans une liste` : Le critère de recherche du journal ne permet pas une identification certaine. L'utilisateur devra choisir parmis une liste de résultats possibles.
 * `abonnement(s) à créer, dont le journal doit être crée ou précisé par perunilid` : Aucun critère de recherche n'est disponible pour le journal. L'utilisateur doit effectuer une recherche préalable et entrer le perunilid du journal auquel attacher le nouvel abonnement.
 
+### Etape 3 (optionelle) : sélection du journal
 
+Cette étape n'a lieu que si il y a un nouvel abonnement à créer et que le journal n'a pas pu être identifié de façon certaine.
 
+L'interface propose quatre options : 
+
+1. Sélection du journal dans une liste, issue du critère de recherche le plus précis, soit l'ISSN, soit le titre.
+2. Indication du perunilid. Si le journal aquel vous souhaitez joindre ne nouvel abonnement n'apparaît pas, vous devez effectuer une recherche préalable et entrer le perunilid du journal ici.
+3. Ne pas traiter cette ligne. 
+4. Créer un nouveau journal. Un formulaire permet de créer un journal depuis l'interface d'importation CSV. Seul les champs indispensable peuvent être remplis ici. Vous pourrez effectuer ultérieurement un édition complète du nouveau journal. L'abonnement sera automatiquement attaché à ce nouveau journal.
+
+### Etape 4 : Récapitulatif
+
+Pour chaque abonnement à modifier, vous pouvez vérifer les changements avant que ceux-ci soient appliqués. 
+
+* Dans le cas d'une modification, l'ancienne valeur est affichée en orange, la nouvelle en bleu.
+* Dans le cas d'une création, les nouvelles valeurs sont affichées en vert. 
+
+Si cela vous convient, cliquer sur _Executer cette imporation_.
