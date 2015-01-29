@@ -17,7 +17,7 @@ La recherche simple est construite de la façon suivante :
    * `perunil2/protected/views/site/simpleSearch.php`
 2. Traitement de la requête utilisateur
    * `perunil2/protected/controllers/SiteController.php -> actionSimpleSearchResults` : récupération de donnée de $_GET, création d'une instance du SearchComponent.
-   * `perunil2/protected/components/SearchComponent.php` : Les informations fournies par l'utilisateur sont stockées dans l'instance du SearchComponent. Au moment où les résultat de la recherche sont demandés, une instance de SimpleSearchComponent est crée pour obtenir la requête SQL. Selon le type d'affichage, le SearchComponent fourni un CArrayDataProvider basé sur les journaux ou un CActiveDataProvider basé sur les abonnements.
+   * [`perunil2/protected/components/SearchComponent.php`](https://github.com/vdemaure/perunil/blob/master/protected/components/SearchComponent.php) : Les informations fournies par l'utilisateur sont stockées dans l'instance du SearchComponent. Au moment où les résultat de la recherche sont demandés, une instance de SimpleSearchComponent est crée pour obtenir la requête SQL. Selon le type d'affichage, le SearchComponent fourni un CArrayDataProvider basé sur les journaux ou un CActiveDataProvider basé sur les abonnements.
    * `perunil2/protected/components/SimpleSearchComponent.php` : Pour chaque type de recherche simple, il existe une fonction spécifique. La fonction construit la requête et la renvoie au SearchComponent.
    * `perunil2/protected/views/site/searchResults.php`
 
